@@ -925,7 +925,7 @@ impl Library {
                         // Pass this flag to linker directly.
                         let meta = format!("rustc-link-arg={}{}", flag, val);
                         config.print_metadata(&meta);
-                    } else if statik && is_static_available(val, &system_roots, &dirs) {
+                    } else if statik {
                         let meta = format!("rustc-link-lib=static={}", val);
                         config.print_metadata(&meta);
                     } else {
